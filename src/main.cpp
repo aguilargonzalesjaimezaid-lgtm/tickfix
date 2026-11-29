@@ -19,6 +19,12 @@
 #include <deque>
 
 using namespace geode::prelude;
+#include <type_traits>
+template <class F> struct SecondArg;
+template <class R, class C, class A, class B, class... Rest>
+struct SecondArg<R (C::*)(A, B, Rest...)> { using type = B; };
+using ObjVecPtr = SecondArg<decltype(&GJBaseGameLayer::collisionCheckObjects)>::type;
+using ObjVec = std::remove_pointer_t<ObjVecPtr>;
 
 namespace {
 
@@ -462,12 +468,12 @@ class $modify(TfBaseGameLayer, GJBaseGameLayer) {
 
     // While the ghost runs it only collides with solids and hazards; anything else
     // that is close marks the result as "unknown".
-    void collisionCheckObjects(PlayerObject* player, gd::vector<GameObject*>* objects, int count, float dt) {
+    void collisionCheckObjects(PlayerObject* player, ObjVecPtr objects, int count, float dt) {
         if (!S.simulating) {
             GJBaseGameLayer::collisionCheckObjects(player, objects, count, dt);
             return;
         }
-        static gd::vector<GameObject*> kept;
+        static ObjVec kept;
         kept.clear();
         bool haveRect = false;
         CCRect ghostRect;
@@ -540,19 +546,7 @@ class $modify(TfBaseGameLayer, GJBaseGameLayer) {
         GJBaseGameLayer::gameEventTriggered(gameEvent, materialId, playerId);
     }
 
-    void toggleGroupTriggered(int groupId, bool activate, gd::vector<int> const& remap, int triggerId, int controlId) {
-        if (S.simulating) {
-            return;
-        }
-        GJBaseGameLayer::toggleGroupTriggered(groupId, activate, remap, triggerId, controlId);
-    }
 
-    void spawnGroup(int groupId, bool ordered, double delay, gd::vector<int> const& remap, int triggerId, int controlId) {
-        if (S.simulating) {
-            return;
-        }
-        GJBaseGameLayer::spawnGroup(groupId, ordered, delay, remap, triggerId, controlId);
-    }
 
     void toggleGroup(int groupId, bool activate) {
         if (S.simulating) {
@@ -582,10 +576,4 @@ class $modify(TfBaseGameLayer, GJBaseGameLayer) {
         GJBaseGameLayer::activateItemEditTrigger(trigger);
     }
 
-    void activateItemCompareTrigger(ItemTriggerGameObject* trigger, gd::vector<int> const& remap) {
-        if (S.simulating) {
-            return;
-        }
-        GJBaseGameLayer::activateItemCompareTrigger(trigger, remap);
-    }
 };

@@ -1,0 +1,6 @@
+#include <type_traits>
+template <class F> struct SecondArg;
+template <class R, class C, class A, class B, class... Rest>
+struct SecondArg<R (C::*)(A, B, Rest...)> { using type = B; };
+using ObjVecPtr = SecondArg<decltype(&GJBaseGameLayer::collisionCheckObjects)>::type;
+using ObjVec = std::remove_pointer_t<ObjVecPtr>;
