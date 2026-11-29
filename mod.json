@@ -1,0 +1,52 @@
+{
+  "geode": "5.11.2",
+  "gd": {
+    "win": "2.2081",
+    "android": "2.2081"
+  },
+  "id": "local.tickfix",
+  "name": "Tickfix",
+  "version": "1.0.0",
+  "developer": "local",
+  "description": "corrects late presses and releases: if you click a few ticks too late, it rewinds your player and gives the click on the tick that would have survived.",
+  "tags": ["gameplay", "utility"],
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "enabled",
+      "default": true
+    },
+    "max-rewind-ticks": {
+      "type": "int",
+      "name": "max rewind (ticks)",
+      "description": "how many ticks back a late click can be moved. 240 ticks = 1 second.",
+      "default": 150,
+      "min": 1,
+      "max": 480,
+      "control": { "slider": true, "input": true }
+    },
+    "horizon-ticks": {
+      "type": "int",
+      "name": "check ahead (ticks)",
+      "description": "how many ticks after the click the ghost must survive to accept a correction.",
+      "default": 72,
+      "min": 24,
+      "max": 240,
+      "control": { "slider": true, "input": true }
+    },
+    "hold-ticks": {
+      "type": "int",
+      "name": "assumed cube hold (ticks)",
+      "description": "for cube presses, how long the simulated press is held before releasing.",
+      "default": 10,
+      "min": 2,
+      "max": 60,
+      "control": { "slider": true, "input": true }
+    },
+    "log": {
+      "type": "bool",
+      "name": "log corrections",
+      "default": false
+    }
+  }
+}
