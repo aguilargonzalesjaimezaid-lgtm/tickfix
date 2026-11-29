@@ -63,8 +63,9 @@ namespace {
     X(m_jumpBuffered) X(m_wasJumpBuffered) X(m_stateJumpBuffered) \
     X(m_stateRingJump) X(m_stateRingJump2) X(m_wasRobotJump) X(m_touchedRing) X(m_touchedPad) X(m_touchedGravityPortal) \
     X(m_isOnSlope) X(m_wasOnSlope) X(m_slopeVelocity) X(m_isCollidingWithSlope) X(m_currentSlopeYVelocity) \
-    X(m_stateHitHead) X(m_stateFlipGravity) X(m_stateNoAutoJump) X(m_stateNoStickX) X(m_stateNoStickY) \
-    X(m_snapDistance) X(m_collidedTopMinY) X(m_collidedBottomMaxY) X(m_collidedLeftMaxX) X(m_collidedRightMinX) \
+    X(m_stateHitHead) X(m_stateFlipGravity) X(m_stateNoAutoJump)  \
+    X(m_snapDistance) X(m_collidedTopMinY) X(m_collidedBottomMaxYO
+) X(m_collidedLeftMaxX) X(m_collidedRightMinX) \
     X(m_lastGroundObject) X(m_preLastGroundObject) X(m_maybeLastGroundObject) X(m_collidedObject) X(m_objectSnappedTo) \
     X(m_dashX) X(m_dashY) X(m_dashAngle) X(m_dashStartTime)
 
@@ -315,8 +316,8 @@ namespace {
 } // namespace
 
 class $modify(TfPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplayData, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplayData, dontCreateObjects)) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) {
             return false;
         }
         createGhost(this);
