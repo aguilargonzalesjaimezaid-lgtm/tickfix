@@ -54,7 +54,7 @@ namespace {
     X(m_isAccelerating) X(m_maybeIsFalling) X(m_isOnGround2) X(m_isOnGround3) X(m_isOnGround4) X(m_stateOnGround) \
     X(m_totalTime) X(m_lastLandTime) X(m_lastJumpTime) X(m_lastFlipTime) \
     X(m_lastPosition) X(m_lastGroundedPos) \
-    X(m_holdingButtons) X(m_jumpBuffered) X(m_wasJumpBuffered) X(m_stateJumpBuffered) \
+    X(m_jumpBuffered) X(m_wasJumpBuffered) X(m_stateJumpBuffered) \
     X(m_stateRingJump) X(m_stateRingJump2) X(m_wasRobotJump) X(m_touchedRing) X(m_touchedPad) X(m_touchedGravityPortal) \
     X(m_isOnSlope) X(m_wasOnSlope) X(m_slopeVelocity) X(m_isCollidingWithSlope) X(m_currentSlopeYVelocity) \
     X(m_stateHitHead) X(m_stateFlipGravity) X(m_stateNoAutoJump) X(m_stateNoStickX) X(m_stateNoStickY) \
@@ -184,6 +184,7 @@ namespace {
         ghost->m_width = real->m_width;
         ghost->m_height = real->m_height;
         ghost->m_lastActivatedPortal = real->m_lastActivatedPortal;
+        ghost->m_holdingButtons = real->m_holdingButtons;
         restore(ghost, snap);
     }
 
@@ -295,9 +296,7 @@ namespace {
             }
 
             // Move the real player to where the corrected click would have put it.
-            auto holding = real->m_holdingButtons;
             restore(real, nowState);
-            real->m_holdingButtons = holding;
             history.clear();
             if (logging()) {
                 log::info("tickfix: {} moved {} ticks earlier", isDown ? "press" : "release", back);
